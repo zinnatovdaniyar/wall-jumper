@@ -88,9 +88,8 @@ export class Player {
     const contactX = isLeftWall ? this.bounds.left : this.bounds.right;
     this.particles.emitWallSlideDust(contactX, this.y, isLeftWall ? -1 : 1);
 
-    // Прыжок по любому тапу/нажатию (простое нажатие без ожидания отпускания)
+    // Прыжок по любому тапу / клику / пробелу (проверяем input.justPressed или input.isPressed для первого кадра)
     if (input.justPressed) {
-      // Проверяем, удерживается ли палец в момент прыжка для более длинного прыжка
       const isLongJump = input.isPressed;
       this.executeWallJump(isLeftWall, isLongJump);
     }

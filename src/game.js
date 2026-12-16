@@ -28,7 +28,6 @@ export class Game {
     this.score = 0;
     this.highScore = storage.getHighScore();
 
-    // DOM UI elements
     this.currentScoreEl = document.getElementById('current-score');
     this.bestScoreEl = document.getElementById('best-score');
     this.startPromptEl = document.getElementById('start-prompt');
@@ -36,7 +35,6 @@ export class Game {
     this.updateUI();
     this.resetGame();
 
-    // Bind loop
     this.loop = this.loop.bind(this);
   }
 
@@ -49,13 +47,12 @@ export class Game {
     this.particles.reset();
     this.level.reset();
 
-    // Place player attached to starting left wall
+    // Spawn player safely attached to left starting wall
     const startX = CONFIG.LEVEL.WALL_WIDTH + CONFIG.PLAYER.WIDTH / 2;
     const startY = 100;
     this.player.reset(startX, startY);
     this.player.state = 'ON_WALL_LEFT';
 
-    // Camera initial position centered around player
     this.camera.updateViewport(CONFIG.VIRTUAL_WIDTH, this.renderer.currentVirtualHeight);
     this.camera.reset(startY);
 
@@ -69,7 +66,6 @@ export class Game {
   }
 
   restartRun() {
-    // Instant restart on falling off screen or manual reset
     this.particles.reset();
     this.level.reset();
 
@@ -85,28 +81,18 @@ export class Game {
   }
 
   loop(currentTime) {
-    // Calculate dt in seconds
     let dt = (currentTime - this.lastTime) / 1000;
     this.lastTime = currentTime;
-
-    // Protection against tab switching or frame drops (clamp dt at 0.05s / 20fps equivalent)
     dt = Math.min(dt, 0.05);
 
-    // Update viewport height if screen resized
     this.camera.updateViewport(CONFIG.VIRTUAL_WIDTH, this.renderer.currentVirtualHeight);
 
-    // Check manual reset request from UI button
     if (this.input.consumeResetRequest()) {
       this.resetGame();
     }
 
-    // Main logic update
     this.update(dt);
-
-    // Render frame
     this.renderer.render(this);
-
-    // Flush input frame state
     this.input.postUpdate();
 
     requestAnimationFrame(this.loop);
@@ -117,28 +103,25 @@ export class Game {
 
     switch (this.state) {
       case GAME_STATE.START:
-        if (this.input.justPressed || this.input.justReleased) {
+        // Start game on any tap, click, or space press
+        if (this.input.justPressed) {
           this.state = GAME_STATE.PLAYING;
           if (this.startPromptEl) {
             this.startPromptEl.classList.add('hidden');
           }
+          // Also execute immediate jump on the start tap!
+          const isLeftWall = this.player.state === 'ON_WALL_LEFT';
+          const isLongJump = this.input.isPressed;
+          this.player.executeWallJump(isLeftWall, isLongJump);
         }
         break;
 
       case GAME_STATE.PLAYING:
-        // Update player physics & collision
         this.player.update(dt, this.input, this.level);
-
-        // Update camera position tracking highest altitude
         this.camera.update(this.player.y, dt);
-
-        // Update procedural level generation & wall cleanup
         this.level.update(this.camera.y);
-
-        // Update particles
         this.particles.update(dt);
 
-        // Calculate score in meters (10 virtual units = 1 meter)
         const currentMeters = Math.max(0, Math.floor((100 - this.player.minY) / 10));
         if (currentMeters > this.score) {
           this.score = currentMeters;
@@ -149,7 +132,6 @@ export class Game {
           this.updateUI();
         }
 
-        // Death condition: player falls below camera bottom bound
         if (this.player.y > this.camera.bottomBound) {
           this.triggerDeath();
         }
@@ -158,7 +140,6 @@ export class Game {
   }
 
   triggerDeath() {
-    // Save highscore and instantly restart for seamless gameplay
     storage.saveHighScore(this.score);
     this.restartRun();
   }

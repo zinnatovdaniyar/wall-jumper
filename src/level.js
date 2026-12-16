@@ -2,8 +2,8 @@ import { CONFIG } from './config.js';
 
 export class Wall {
   constructor(x, y, width, height, side) {
-    this.x = x;           // Left x coordinate
-    this.y = y;           // Top y coordinate
+    this.x = x;           
+    this.y = y;           
     this.width = width;
     this.height = height;
     this.side = side;     // 'left' or 'right'
@@ -35,26 +35,24 @@ export class Level {
   buildInitialWalls() {
     const wallW = CONFIG.LEVEL.WALL_WIDTH;
 
-    // Base left wall starting at y = 300 down to y = -200
-    const startLeftWall = new Wall(0, -100, wallW, 600, 'left');
-    // Base right wall starting at y = 300 down to y = -200 with gap
-    const startRightWall = new Wall(this.virtualWidth - wallW, -100, wallW, 600, 'right');
+    // Base left wall starting from y = 400 up to y = -200 (covers starting player at y = 100)
+    const startLeftWall = new Wall(0, -200, wallW, 800, 'left');
+    // Base right wall with safe gap
+    const startRightWall = new Wall(this.virtualWidth - wallW, -200, wallW, 800, 'right');
 
     this.walls.push(startLeftWall, startRightWall);
-    this.highestGeneratedY = -100;
+    this.highestGeneratedY = -200;
 
     // Generate upcoming walls up to initial buffer height
     this.generateAhead(-1800);
   }
 
   update(cameraY) {
-    // Generate walls ahead of camera top
     const generateTargetY = cameraY - CONFIG.LEVEL.GENERATE_AHEAD;
     if (this.highestGeneratedY > generateTargetY) {
       this.generateAhead(generateTargetY);
     }
 
-    // Despawn walls far below camera bottom
     const despawnThresholdY = cameraY + 900 + CONFIG.LEVEL.DESPAWN_BEHIND;
     this.walls = this.walls.filter(wall => wall.bounds.top < despawnThresholdY);
   }
@@ -62,8 +60,6 @@ export class Level {
   generateAhead(targetY) {
     const wallW = CONFIG.LEVEL.WALL_WIDTH;
     let currentY = this.highestGeneratedY;
-
-    // Alternating wall side sequence generator
     let lastSide = Math.random() > 0.5 ? 'left' : 'right';
 
     while (currentY > targetY) {
@@ -72,7 +68,6 @@ export class Level {
 
       const wallHeight = CONFIG.LEVEL.MIN_WALL_HEIGHT + Math.random() * (CONFIG.LEVEL.MAX_WALL_HEIGHT - CONFIG.LEVEL.MIN_WALL_HEIGHT);
       
-      // Determine gap and position
       const side = Math.random() > 0.3 ? (lastSide === 'left' ? 'right' : 'left') : lastSide;
       lastSide = side;
 
@@ -80,12 +75,9 @@ export class Level {
       let width = wallW;
 
       if (side === 'left') {
-        // Wall on left side
         wallX = 0;
-        // Optionally make wall slightly wider or offset into screen
         width = wallW + Math.floor(Math.random() * 20);
       } else {
-        // Wall on right side
         const extraWidth = Math.floor(Math.random() * 20);
         width = wallW + extraWidth;
         wallX = this.virtualWidth - width;
@@ -93,7 +85,6 @@ export class Level {
 
       this.walls.push(new Wall(wallX, currentY - wallHeight, width, wallHeight, side));
 
-      // Occasional double wall section (both left and right walls placed at reachable gap)
       if (Math.random() > 0.65) {
         const oppSide = side === 'left' ? 'right' : 'left';
         const oppWidth = wallW + Math.floor(Math.random() * 15);
@@ -111,14 +102,12 @@ export class Level {
       const wall = this.walls[i];
       const wb = wall.bounds;
 
-      // AABB overlap check
       if (
         playerBounds.right > wb.left &&
         playerBounds.left < wb.right &&
         playerBounds.bottom > wb.top &&
         playerBounds.top < wb.bottom
       ) {
-        // Calculate overlap depths
         const overlapLeft = playerBounds.right - wb.left;
         const overlapRight = wb.right - playerBounds.left;
         const overlapTop = playerBounds.bottom - wb.top;

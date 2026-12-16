@@ -11,21 +11,21 @@ export const CONFIG = {
     WIDTH: 32,
     HEIGHT: 32,
     CORNER_RADIUS: 8,
-    GRAVITY: 1400,           
-    MAX_FALL_SPEED: 800,      
-    WALL_SLIDE_SPEED: 25,     // Очень медленное, едва заметное соскальзывание вниз
+    GRAVITY: 1200,           // Умеренная плавная гравитация
+    MAX_FALL_SPEED: 700,      // Контролируемая скорость падения
+    WALL_SLIDE_SPEED: 20,     // Еле заметное плавное соскальзывание вниз
 
     // Прыжки: короткий тап vs удержание (длинный прыжок)
-    SHORT_JUMP_SPEED_X: 320,
-    SHORT_JUMP_SPEED_Y: 520,
-    LONG_JUMP_SPEED_X: 480,
-    LONG_JUMP_SPEED_Y: 720,
+    SHORT_JUMP_SPEED_X: 300,
+    SHORT_JUMP_SPEED_Y: 480,
+    LONG_JUMP_SPEED_X: 420,
+    LONG_JUMP_SPEED_Y: 640,
 
     // Кувырок в воздухе
-    FLIP_IMPULSE_Y: 520,      
-    FLIP_IMPULSE_X: 380,      
+    FLIP_IMPULSE_Y: 480,      
+    FLIP_IMPULSE_X: 350,      
     MAX_FLIPS: 1,             
-    FLIP_ROTATION_SPEED: 14.0,
+    FLIP_ROTATION_SPEED: 12.0,
 
     SQUASH_RECOVERY: 12.0     
   },
@@ -35,18 +35,18 @@ export const CONFIG = {
     WALL_WIDTH: 44,
     SAFE_START_HEIGHT: 300,   
     MIN_GAP_X: 190,           
-    MAX_GAP_X: 280,
-    MIN_WALL_HEIGHT: 130,
-    MAX_WALL_HEIGHT: 320,
+    MAX_GAP_X: 270,
+    MIN_WALL_HEIGHT: 140,
+    MAX_WALL_HEIGHT: 300,
     VERTICAL_STEP_MIN: 130,   
-    VERTICAL_STEP_MAX: 210,
+    VERTICAL_STEP_MAX: 200,
     GENERATE_AHEAD: 1200,     
     DESPAWN_BEHIND: 600       
   },
 
   // Camera Settings
   CAMERA: {
-    SMOOTH_FACTOR: 8.0,       
+    SMOOTH_FACTOR: 6.0,       // Плавное следование камеры
     TARGET_SCREEN_Y: 0.55,    
     DEATH_BOTTOM_MARGIN: 80   
   },
