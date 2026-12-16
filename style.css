@@ -111,6 +111,22 @@ html, body {
   border-color: #ff3366;
 }
 
+/* Version Badge */
+#version-badge {
+  position: absolute;
+  bottom: 12px;
+  right: 16px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: rgba(255, 255, 255, 0.4);
+  background: rgba(18, 22, 38, 0.6);
+  padding: 4px 8px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  pointer-events: none;
+}
+
 /* Start Prompt Banner */
 .start-prompt {
   position: absolute;
