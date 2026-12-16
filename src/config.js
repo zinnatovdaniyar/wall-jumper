@@ -11,24 +11,22 @@ export const CONFIG = {
     WIDTH: 32,
     HEIGHT: 32,
     CORNER_RADIUS: 8,
-    GRAVITY: 1600,           // Moderate gravity
-    MAX_FALL_SPEED: 850,      // Controlled max fall speed
-    WALL_SLIDE_SPEED: 65,     // Very slow, barely noticeable slide down wall (as requested)
-    WALL_STICK_TIME: 0.05,    // Brief stick delay upon hitting wall
+    GRAVITY: 1400,           
+    MAX_FALL_SPEED: 800,      
+    WALL_SLIDE_SPEED: 25,     // Очень медленное, едва заметное соскальзывание вниз
 
-    // Jump Speeds (Simple tap/hold control without rushing or insane speeds)
-    JUMP_SPEED_X: 380,
-    JUMP_SPEED_Y: 620,
-    HOLD_BOOST_Y: 280,        // Additional upward boost when holding screen (up to max charge time)
-    MAX_CHARGE_TIME: 0.35,    // Duration for max hold boost
+    // Прыжки: короткий тап vs удержание (длинный прыжок)
+    SHORT_JUMP_SPEED_X: 320,
+    SHORT_JUMP_SPEED_Y: 520,
+    LONG_JUMP_SPEED_X: 480,
+    LONG_JUMP_SPEED_Y: 720,
 
-    // Mid-air Flip Mechanics
-    FLIP_IMPULSE_Y: 580,      
-    FLIP_IMPULSE_X: 400,      
+    // Кувырок в воздухе
+    FLIP_IMPULSE_Y: 520,      
+    FLIP_IMPULSE_X: 380,      
     MAX_FLIPS: 1,             
     FLIP_ROTATION_SPEED: 14.0,
 
-    // Visual Squash & Stretch
     SQUASH_RECOVERY: 12.0     
   },
 
@@ -36,8 +34,8 @@ export const CONFIG = {
   LEVEL: {
     WALL_WIDTH: 44,
     SAFE_START_HEIGHT: 300,   
-    MIN_GAP_X: 180,           
-    MAX_GAP_X: 270,
+    MIN_GAP_X: 190,           
+    MAX_GAP_X: 280,
     MIN_WALL_HEIGHT: 130,
     MAX_WALL_HEIGHT: 320,
     VERTICAL_STEP_MIN: 130,   
