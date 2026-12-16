@@ -23,8 +23,7 @@ export class Player {
     this.state = PLAYER_STATE.IDLE;
     this.facingLeft = false;
     this.flipsLeft = CONFIG.PLAYER.MAX_FLIPS;
-    this.wallStickTimer = 0;
-
+    
     this.scaleX = 1.0;
     this.scaleY = 1.0;
     this.rotation = 0;
@@ -83,14 +82,12 @@ export class Player {
     this.flipsLeft = CONFIG.PLAYER.MAX_FLIPS;
     this.isFlipping = false;
 
-    // Очень медленное, еле заметное соскальзывание вниз
+    // ZERO slide: completely frozen on wall until jump
     this.vy = CONFIG.PLAYER.WALL_SLIDE_SPEED;
-    const contactX = isLeftWall ? this.bounds.left : this.bounds.right;
-    this.particles.emitWallSlideDust(contactX, this.y, isLeftWall ? -1 : 1);
 
-    // Прыжок по любому тапу / клику / пробелу (проверяем input.justPressed или input.isPressed для первого кадра)
-    if (input.justPressed) {
-      const isLongJump = input.isPressed;
+    // МГНОВЕННЫЙ ОТКЛИК НА ПРЫЖОК: реагируем как на input.justPressed, так и на input.isPressed (если игрок только что коснулся)
+    if (input.justPressed || (input.isPressed && input.holdTime < 0.15)) {
+      const isLongJump = input.holdTime > 0.08;
       this.executeWallJump(isLeftWall, isLongJump);
     }
   }

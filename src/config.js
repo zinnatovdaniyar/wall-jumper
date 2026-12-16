@@ -6,52 +6,51 @@ export const CONFIG = {
   // Storage Keys
   STORAGE_HIGHSCORE_KEY: 'wall_jumper_highscore',
 
-  // Player Physics & Dimensions
+  // Player Physics & Dimensions (Super smooth, floaty glider physics)
   PLAYER: {
     WIDTH: 32,
     HEIGHT: 32,
     CORNER_RADIUS: 8,
-    GRAVITY: 1200,           // Умеренная плавная гравитация
-    MAX_FALL_SPEED: 700,      // Контролируемая скорость падения
-    WALL_SLIDE_SPEED: 20,     // Еле заметное плавное соскальзывание вниз
+    GRAVITY: 650,             // Very low, floaty gravity like a glider
+    MAX_FALL_SPEED: 400,      // Slow terminal fall speed
+    WALL_SLIDE_SPEED: 0.0,    // ZERO slide: completely stuck/frozen on wall until jump!
 
-    // Прыжки: короткий тап vs удержание (длинный прыжок)
-    SHORT_JUMP_SPEED_X: 300,
-    SHORT_JUMP_SPEED_Y: 480,
-    LONG_JUMP_SPEED_X: 420,
-    LONG_JUMP_SPEED_Y: 640,
+    // Gentle, floaty glider jump speeds
+    SHORT_JUMP_SPEED_X: 250,
+    SHORT_JUMP_SPEED_Y: 380,
+    LONG_JUMP_SPEED_X: 350,
+    LONG_JUMP_SPEED_Y: 480,
 
-    // Кувырок в воздухе
-    FLIP_IMPULSE_Y: 480,      
-    FLIP_IMPULSE_X: 350,      
+    // Air flip
+    FLIP_IMPULSE_Y: 380,      
+    FLIP_IMPULSE_X: 300,      
     MAX_FLIPS: 1,             
-    FLIP_ROTATION_SPEED: 12.0,
+    FLIP_ROTATION_SPEED: 8.0,
 
     SQUASH_RECOVERY: 12.0     
   },
 
-  // Level & Generator Settings
+  // Level & Generator Settings (Generous gaps for easy gliding)
   LEVEL: {
     WALL_WIDTH: 44,
     SAFE_START_HEIGHT: 300,   
-    MIN_GAP_X: 190,           
-    MAX_GAP_X: 270,
-    MIN_WALL_HEIGHT: 140,
-    MAX_WALL_HEIGHT: 300,
-    VERTICAL_STEP_MIN: 130,   
-    VERTICAL_STEP_MAX: 200,
+    MIN_GAP_X: 180,           
+    MAX_GAP_X: 250,
+    MIN_WALL_HEIGHT: 160,
+    MAX_WALL_HEIGHT: 340,
+    VERTICAL_STEP_MIN: 120,   
+    VERTICAL_STEP_MAX: 180,
     GENERATE_AHEAD: 1200,     
     DESPAWN_BEHIND: 600       
   },
 
   // Camera Settings
   CAMERA: {
-    SMOOTH_FACTOR: 6.0,       // Плавное следование камеры
+    SMOOTH_FACTOR: 5.0,       
     TARGET_SCREEN_Y: 0.55,    
     DEATH_BOTTOM_MARGIN: 80   
   },
 
-  // Visual Theme & Colors
   COLORS: {
     BG_TOP: '#14192d',
     BG_BOTTOM: '#080a12',
