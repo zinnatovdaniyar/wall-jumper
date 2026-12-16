@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Wall Jumper</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+  <link rel="apple-touch-icon" href="icons/icon.svg">
+  <meta name="theme-color" content="#121626">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="game-container">
+    <canvas id="game-canvas"></canvas>
+    
+    <!-- UI Overlay -->
+    <div id="ui-overlay">
+      <div id="hud-top">
+        <div class="score-card">
+          <span class="score-label">ВЫСОТА</span>
+          <span id="current-score" class="score-value">0 m</span>
+        </div>
+        <div class="score-card">
+          <span class="score-label">РЕКОРД</span>
+          <span id="best-score" class="score-value">0 m</span>
+        </div>
+        <button id="reset-btn" title="Сбросить игру" aria-label="Сброс">
+          <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M23 4v6h-6"></path>
+            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div id="start-prompt" class="start-prompt">
+        <div class="prompt-box">
+          <div class="prompt-icon">🚀</div>
+          <h2>НАЖМИ, ЧТОБЫ ПРЫГНУТЬ</h2>
+          <p class="prompt-sub">Удерживай для высокого прыжка<br>Тапай в воздухе для кувырка</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
