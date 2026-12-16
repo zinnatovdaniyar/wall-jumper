@@ -11,47 +11,46 @@ export const CONFIG = {
     WIDTH: 32,
     HEIGHT: 32,
     CORNER_RADIUS: 8,
-    GRAVITY: 2000,           // px/s^2 downward acceleration
-    MAX_FALL_SPEED: 1100,      // Max vertical fall speed in air
-    WALL_SLIDE_SPEED: 180,    // Terminal sliding speed down wall
-    WALL_STICK_TIME: 0.08,    // Brief stick delay upon hitting wall (seconds)
-    
-    // Jump Speeds (min on tap, max on hold)
-    MIN_JUMP_SPEED_X: 400,
-    MAX_JUMP_SPEED_X: 620,
-    MIN_JUMP_SPEED_Y: 580,
-    MAX_JUMP_SPEED_Y: 900,
-    MAX_CHARGE_TIME: 0.28,    // Time (seconds) to reach max jump power
+    GRAVITY: 1600,           // Moderate gravity
+    MAX_FALL_SPEED: 850,      // Controlled max fall speed
+    WALL_SLIDE_SPEED: 65,     // Very slow, barely noticeable slide down wall (as requested)
+    WALL_STICK_TIME: 0.05,    // Brief stick delay upon hitting wall
+
+    // Jump Speeds (Simple tap/hold control without rushing or insane speeds)
+    JUMP_SPEED_X: 380,
+    JUMP_SPEED_Y: 620,
+    HOLD_BOOST_Y: 280,        // Additional upward boost when holding screen (up to max charge time)
+    MAX_CHARGE_TIME: 0.35,    // Duration for max hold boost
 
     // Mid-air Flip Mechanics
-    FLIP_IMPULSE_Y: 720,      // Vertical kick during mid-air flip
-    FLIP_IMPULSE_X: 480,      // Horizontal kick during flip
-    MAX_FLIPS: 1,             // Number of flips allowed per air time
-    FLIP_ROTATION_SPEED: 16.0, // Radians per second visual rotation
+    FLIP_IMPULSE_Y: 580,      
+    FLIP_IMPULSE_X: 400,      
+    MAX_FLIPS: 1,             
+    FLIP_ROTATION_SPEED: 14.0,
 
     // Visual Squash & Stretch
-    SQUASH_RECOVERY: 12.0     // Speed at which player box returns to 1.0 scale
+    SQUASH_RECOVERY: 12.0     
   },
 
   // Level & Generator Settings
   LEVEL: {
     WALL_WIDTH: 44,
-    SAFE_START_HEIGHT: 300,   // Clear starting space
-    MIN_GAP_X: 180,           // Distance between left and right walls
+    SAFE_START_HEIGHT: 300,   
+    MIN_GAP_X: 180,           
     MAX_GAP_X: 270,
-    MIN_WALL_HEIGHT: 120,
+    MIN_WALL_HEIGHT: 130,
     MAX_WALL_HEIGHT: 320,
-    VERTICAL_STEP_MIN: 130,   // Vertical distance between wall segments
-    VERTICAL_STEP_MAX: 220,
-    GENERATE_AHEAD: 1200,     // Height ahead of camera to generate walls
-    DESPAWN_BEHIND: 600       // Distance below camera to cleanup walls
+    VERTICAL_STEP_MIN: 130,   
+    VERTICAL_STEP_MAX: 210,
+    GENERATE_AHEAD: 1200,     
+    DESPAWN_BEHIND: 600       
   },
 
   // Camera Settings
   CAMERA: {
-    SMOOTH_FACTOR: 10.0,      // Camera acceleration lerp factor
-    TARGET_SCREEN_Y: 0.55,    // Where player sits vertically on screen (0 = top, 1 = bottom)
-    DEATH_BOTTOM_MARGIN: 60   // Pixels below screen bottom triggering instant death
+    SMOOTH_FACTOR: 8.0,       
+    TARGET_SCREEN_Y: 0.55,    
+    DEATH_BOTTOM_MARGIN: 80   
   },
 
   // Visual Theme & Colors

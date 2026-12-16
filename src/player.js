@@ -35,7 +35,7 @@ export class Player {
     this.flipProgress = 0;
 
     // Maximum height record during run
-    this.minY = y; // Lower numerical value = higher elevation
+    this.minY = y; 
   }
 
   get bounds() {
@@ -48,7 +48,6 @@ export class Player {
   }
 
   update(dt, input, level) {
-    // Track highest altitude
     if (this.y < this.minY) {
       this.minY = this.y;
     }
@@ -90,41 +89,43 @@ export class Player {
 
   updateOnWall(dt, input) {
     const isLeftWall = this.state === PLAYER_STATE.ON_WALL_LEFT;
-    this.facingLeft = isLeftWall ? false : true; // Facing away from wall
+    this.facingLeft = isLeftWall ? false : true; 
     this.flipsLeft = CONFIG.PLAYER.MAX_FLIPS;
     this.isFlipping = false;
 
-    // Wall slide behavior with initial brief stick pause
+    // Very slow, barely noticeable slide down wall as requested ("едва заметно соскальзывать")
     if (this.wallStickTimer > 0) {
       this.wallStickTimer -= dt;
       this.vy = 0;
     } else {
-      this.vy = Math.min(this.vy + CONFIG.PLAYER.GRAVITY * dt * 0.4, CONFIG.PLAYER.WALL_SLIDE_SPEED);
+      this.vy = CONFIG.PLAYER.WALL_SLIDE_SPEED;
       const contactX = isLeftWall ? this.bounds.left : this.bounds.right;
       this.particles.emitWallSlideDust(contactX, this.y, isLeftWall ? -1 : 1);
     }
 
-    // Check jump execution: release of hold or max charge reached
-    const isChargeComplete = input.holdTime >= CONFIG.PLAYER.MAX_CHARGE_TIME;
-    if (input.justReleased || (input.isPressed && isChargeComplete)) {
-      this.executeWallJump(input.holdTime, isLeftWall);
+    // Jump triggers immediately on press (or tap), holding adds gentle extra height smoothly
+    if (input.justPressed) {
+      this.executeWallJump(isLeftWall, false);
     }
   }
 
-  executeWallJump(holdDuration, isLeftWall) {
-    const chargeRatio = Math.min(holdDuration / CONFIG.PLAYER.MAX_CHARGE_TIME, 1.0);
-    const jumpX = CONFIG.PLAYER.MIN_JUMP_SPEED_X + (CONFIG.PLAYER.MAX_JUMP_SPEED_X - CONFIG.PLAYER.MIN_JUMP_SPEED_X) * chargeRatio;
-    const jumpY = CONFIG.PLAYER.MIN_JUMP_SPEED_Y + (CONFIG.PLAYER.MAX_JUMP_SPEED_Y - CONFIG.PLAYER.MIN_JUMP_SPEED_Y) * chargeRatio;
+  executeWallJump(isLeftWall, isHeldBoost) {
+    const jumpX = CONFIG.PLAYER.JUMP_SPEED_X;
+    let jumpY = CONFIG.PLAYER.JUMP_SPEED_Y;
 
-    // Normal direction: from left wall jump right (+1), from right wall jump left (-1)
+    // If screen is being held down, add smooth gentle boost
+    if (isHeldBoost) {
+      jumpY += CONFIG.PLAYER.HOLD_BOOST_Y;
+    }
+
     const normalX = isLeftWall ? 1 : -1;
     this.vx = normalX * jumpX;
     this.vy = -jumpY;
     this.state = PLAYER_STATE.IN_AIR;
 
     // Squash & Stretch visual feedback
-    this.scaleX = 0.7;
-    this.scaleY = 1.35;
+    this.scaleX = 0.75;
+    this.scaleY = 1.3;
 
     // Emit particle burst
     const contactX = isLeftWall ? this.bounds.left : this.bounds.right;
@@ -138,7 +139,12 @@ export class Player {
     // Trail particles
     this.particles.emitTrail(this.x, this.y);
 
-    // Air flip trigger: tap while airborne with remaining flips
+    // If holding down screen while in air, apply a subtle floating/extended glide or additional lift up to max charge time
+    if (input.isPressed && input.holdTime < CONFIG.PLAYER.MAX_CHARGE_TIME && this.vy > -200) {
+      this.vy -= CONFIG.PLAYER.GRAVITY * 0.4 * dt;
+    }
+
+    // Air flip: single tap in mid-air performs flip/backflip
     if (input.justPressed && this.flipsLeft > 0) {
       this.executeAirFlip();
     }
@@ -147,7 +153,6 @@ export class Player {
   executeAirFlip() {
     this.flipsLeft--;
     
-    // Reverse or redirect horizontal velocity
     let targetDir = -Math.sign(this.vx);
     if (targetDir === 0) targetDir = this.facingLeft ? 1 : -1;
 
@@ -155,11 +160,10 @@ export class Player {
     this.vy = -CONFIG.PLAYER.FLIP_IMPULSE_Y;
     this.facingLeft = this.vx < 0;
 
-    // Rotation & particles
     this.isFlipping = true;
     this.flipProgress = 0;
-    this.scaleX = 1.25;
-    this.scaleY = 0.75;
+    this.scaleX = 1.2;
+    this.scaleY = 0.8;
 
     this.particles.emitAirFlip(this.x, this.y);
   }
@@ -171,24 +175,21 @@ export class Player {
 
     if (collision) {
       if (this.vx > 0 && collision.side === 'left') {
-        // Hitting left side of a right wall
         this.x = collision.wallBounds.left - this.width / 2;
         this.vx = 0;
         this.state = PLAYER_STATE.ON_WALL_RIGHT;
         this.wallStickTimer = CONFIG.PLAYER.WALL_STICK_TIME;
-        this.scaleX = 0.75;
-        this.scaleY = 1.25;
+        this.scaleX = 0.8;
+        this.scaleY = 1.2;
       } else if (this.vx < 0 && collision.side === 'right') {
-        // Hitting right side of a left wall
         this.x = collision.wallBounds.right + this.width / 2;
         this.vx = 0;
         this.state = PLAYER_STATE.ON_WALL_LEFT;
         this.wallStickTimer = CONFIG.PLAYER.WALL_STICK_TIME;
-        this.scaleX = 0.75;
-        this.scaleY = 1.25;
+        this.scaleX = 0.8;
+        this.scaleY = 1.2;
       }
     } else {
-      // If was on wall but no longer touching wall, transition to IN_AIR
       if (this.state === PLAYER_STATE.ON_WALL_LEFT || this.state === PLAYER_STATE.ON_WALL_RIGHT) {
         this.state = PLAYER_STATE.IN_AIR;
       }
@@ -200,16 +201,14 @@ export class Player {
 
     if (collision) {
       if (this.vy > 0 && collision.side === 'top') {
-        // Landing on top of a platform/wall
         this.y = collision.wallBounds.top - this.height / 2;
         this.vy = 0;
         this.vx = 0;
-        this.state = PLAYER_STATE.ON_WALL_LEFT; // Treat top as safe wall stick
+        this.state = PLAYER_STATE.ON_WALL_LEFT; 
         this.flipsLeft = CONFIG.PLAYER.MAX_FLIPS;
-        this.scaleX = 1.3;
-        this.scaleY = 0.7;
+        this.scaleX = 1.2;
+        this.scaleY = 0.8;
       } else if (this.vy < 0 && collision.side === 'bottom') {
-        // Bumping ceiling
         this.y = collision.wallBounds.bottom + this.height / 2;
         this.vy = 0;
       }

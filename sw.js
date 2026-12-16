@@ -1,4 +1,4 @@
-const CACHE_NAME = 'wall-jumper-v1.0.0';
+const CACHE_NAME = 'wall-jumper-v1.0.1';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -47,7 +47,6 @@ self.addEventListener('activate', (event) => {
 
 // Fetch Strategy: Stale-While-Revalidate / Network First
 self.addEventListener('fetch', (event) => {
-  // Only handle GET requests
   if (event.request.method !== 'GET') return;
 
   event.respondWith(
